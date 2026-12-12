@@ -219,31 +219,85 @@ html:not(.gs) .kw,html:not(.gs) .mock{display:none}
 .v-box canvas{position:absolute;inset:0;width:100%;height:100%}
 .v-box .mlbl{color:var(--muted)}
 
-/* chapter 3: horizontal gallery */
-.hwrap{overflow:hidden}
-.htrack{display:flex;gap:20px;padding-block:24px 48px;padding-left:var(--padl);padding-right:var(--padr);width:max-content}
-html:not(.gs) .hwrap{overflow-x:auto;scroll-snap-type:x mandatory}
-html:not(.gs) .panel-w{scroll-snap-align:start}
-.gs .hpin{height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:70px}
-.panel-w{width:min(80vw,540px,calc((100svh - 300px) / .75));flex:none;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:var(--bg2);border:1px solid var(--stroke);text-decoration:none}
-.panel-w .art{position:relative;aspect-ratio:4/3;overflow:hidden}
-.panel-w canvas{position:absolute;inset:0;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.panel-w:hover canvas{transform:scale(1.05)}
+/* chapter 3: project archive (filters, folders, index) */
+.archive{padding-block:20px 60px}
+.ar-head{display:grid;grid-template-columns:1fr minmax(0,420px);gap:24px;align-items:end;margin-bottom:28px}
+.ar-eyebrow{color:var(--muted)}
+.ar-title{font-family:var(--f-display);font-weight:800;font-size:clamp(40px,6vw,80px);line-height:.95;letter-spacing:-.03em;margin:6px 0 0}
+.ar-title sup{font:500 .28em var(--f-mono);vertical-align:top;color:var(--m);margin-left:8px;letter-spacing:0}
+.ar-sub{color:var(--muted);margin:0}
+.ar-bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button,.views button{font:500 13px var(--f-body);color:var(--muted);background:var(--glass);border:1px solid var(--stroke);border-radius:999px;padding:8px 14px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;transition:background .25s,color .25s,border-color .25s}
+.chips button i{font:500 11px var(--f-mono);font-style:normal;opacity:.7}
+.chips button:hover,.views button:hover{color:var(--fg)}
+.chips button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.views{display:flex;padding:4px;border-radius:999px;border:1px solid var(--stroke);background:var(--glass)}
+.views button{border:0;background:none;padding:7px 14px}
+.views button.on{background:var(--fg);color:var(--bg)}
+.tabs{display:flex;gap:6px;align-items:flex-end;overflow-x:auto;padding-top:14px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.ftab{flex:none;border:0;cursor:pointer;font:600 14px var(--f-body);color:#f1f0f6;background:var(--fc);padding:12px 18px 16px;border-radius:14px 14px 0 0;display:flex;gap:10px;align-items:baseline;transform:translateY(8px);opacity:.5;transition:transform .35s cubic-bezier(.3,1.4,.5,1),opacity .3s;margin-bottom:-4px}
+.ftab b{font:500 11px var(--f-mono);opacity:.8}
+.ftab:hover{opacity:.85;transform:translateY(2px)}
+.ftab.on{opacity:1;transform:none}
+.ftab.hide,.irow.hide{display:none}
+.pick{margin-left:auto;color:var(--muted);align-self:center;white-space:nowrap;padding:0 4px 10px 12px}
+.folder{position:relative;background:var(--fc);color:#f1f0f6;border-radius:0 22px 22px 22px;overflow:hidden;transition:background .5s;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.fmarq{overflow:hidden;border-bottom:1px solid rgba(255,255,255,.14);padding-block:10px}
+.fmarq .tr{display:flex;gap:28px;width:max-content;animation:fslide 24s linear infinite;font:800 clamp(20px,2.4vw,30px) var(--f-display);letter-spacing:-.02em;white-space:nowrap}
+.fmarq .tr i{font-style:normal;opacity:.45}
+.fmarq.wip{background:var(--y);color:#0a0a10;border:0;padding-block:8px}
+.fmarq.wip .tr{font:600 12px var(--f-mono);letter-spacing:.06em;animation-duration:16s}
+@keyframes fslide{to{transform:translateX(-50%)}}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);padding:clamp(20px,4vw,44px)}
+.fnum{font:500 12px var(--f-mono);opacity:.7}
+.finfo h4{font-family:var(--f-display);font-weight:800;font-size:clamp(28px,3.4vw,44px);line-height:1;letter-spacing:-.03em;margin:6px 0 8px;text-wrap:balance}
+.fmeta{opacity:.75}
+.ftags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 18px}
+.ftags span{font:500 11px var(--f-mono);padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.25)}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.note{background:#fdf6d8;color:#2a2416;padding:14px 14px 16px;border-radius:4px;box-shadow:0 10px 20px -10px rgba(0,0,0,.5);transform:rotate(var(--r,-1.5deg));transition:transform .3s}
+.note:nth-child(2){--r:1.5deg;background:#e3edff}
+.note:hover{transform:rotate(0) translateY(-4px)}
+.note .mono{font-size:10px;opacity:.6}
+.note b{display:block;font-family:var(--f-display);font-size:16px;margin:4px 0;line-height:1.15}
+.note p{margin:0;font-size:13px;line-height:1.45}
+.fdesc{opacity:.85;margin:0 0 18px;max-width:46ch}
+.flink{display:inline-flex;gap:8px;align-items:center;padding:12px 18px;border-radius:999px;background:#f1f0f6;color:#0a0a10;font-weight:600;text-decoration:none}
+.fsoon{font:500 12px var(--f-mono);opacity:.75}
+.fslice{display:grid;align-content:center;min-width:0}
+.paper{position:relative;aspect-ratio:4/3;max-width:100%;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);transform:rotate(1.2deg)}
+.paper canvas{position:absolute;inset:0;width:100%;height:100%}
+.slbl{position:absolute;right:12px;bottom:10px;font-size:10px;color:#f1f0f6;background:rgba(10,10,16,.6);padding:4px 8px;border-radius:999px}
 .badge{position:absolute;left:14px;top:14px;font:500 11px var(--f-mono);padding:5px 10px;border-radius:999px;background:rgba(10,10,16,.7);color:#f1f0f6;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;gap:6px}
 .badge.live::before{content:"";width:6px;height:6px;border-radius:50%;background:#2ee59d}
 .badge.wip{color:#0a0a10;background:var(--y)}
-.panel-w .meta{padding:20px 22px 24px;display:grid;gap:6px}
-.panel-w .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.panel-w h3{font-family:var(--f-display);font-size:24px;margin:0;letter-spacing:-.02em}
-.panel-w p{margin:0;color:var(--muted);font-size:15px}
-.go{width:38px;height:38px;border-radius:50%;border:1px solid var(--stroke);display:grid;place-items:center;flex:none;transition:transform .35s,background .3s,color .3s}
-.panel-w:hover .go{transform:rotate(45deg);background:var(--fg);color:var(--bg)}
-.panel-end{justify-content:center;align-items:flex-start;padding:40px;gap:18px;background:linear-gradient(135deg,var(--bg3),var(--bg2))}
-.panel-end b{font-family:var(--f-display);font-size:clamp(28px,3.4vw,44px);line-height:1.05;letter-spacing:-.03em}
-.hcount{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--muted)}
-.hbar{flex:1;height:2px;background:var(--stroke);border-radius:2px;overflow:hidden;max-width:300px}
-.hbar i{display:block;height:100%;background:linear-gradient(90deg,var(--c),var(--m),var(--y));transform-origin:0;transform:scaleX(0)}
-html:not(.gs) .hbar{display:none}
+.fbody.enter .finfo>*{animation:arIn .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k,0)*60ms)}
+.fbody.enter .paper{animation:paperIn .9s cubic-bezier(.3,1.3,.5,1) both}
+.fbody.enter .note{animation:noteIn .6s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(.3s + var(--k,0)*120ms)}
+@keyframes arIn{from{opacity:0;transform:translateX(40px) scale(.94)}}
+@keyframes paperIn{from{opacity:0;transform:translateY(60px) rotate(8deg) scale(.9)}}
+@keyframes noteIn{from{opacity:0;transform:translateY(24px) scale(.8) rotate(-8deg)}}
+.ar-index{border-top:1px solid var(--stroke)}
+.irow{display:grid;grid-template-columns:70px minmax(0,1.4fr) minmax(0,1fr) 120px 30px;gap:16px;align-items:center;width:100%;padding:22px 8px;border:0;border-bottom:1px solid var(--stroke);background:none;color:var(--fg);text-align:left;cursor:pointer;font:inherit;transition:padding .35s,background .3s}
+.irow:hover{padding-left:20px;background:var(--glass)}
+.irow>span{min-width:0}
+.iname{font-family:var(--f-display);font-weight:700;font-size:clamp(20px,2.6vw,34px);letter-spacing:-.02em;line-height:1.1}
+.irow .mono,.irow .itype{color:var(--muted)}
+.iarr{transition:transform .3s}
+.irow:hover .iarr{transform:translateX(6px) rotate(-45deg)}
+.irow.ihead{cursor:default;padding-block:12px;font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ihead:hover{padding-left:8px;background:none}
+.irow.in{animation:arIn .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k,0)*70ms)}
+.ipreview{position:fixed;left:0;top:0;width:260px;height:195px;border-radius:12px;pointer-events:none;z-index:40;opacity:0;transform:scale(.8) rotate(-3deg);transition:opacity .25s,transform .35s cubic-bezier(.3,1.4,.5,1);box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.ipreview.on{opacity:1;transform:none}
+.ar-foot{display:flex;gap:10px;align-items:baseline;margin-top:24px;color:var(--muted);flex-wrap:wrap}
+.ar-foot b{font-family:var(--f-display);font-size:28px;color:var(--fg)}
+.ar-foot .btn{margin-left:auto}
+.go{width:38px;height:38px;border-radius:50%;border:1px solid var(--stroke);display:grid;place-items:center;flex:none}
+@media (max-width:900px){.ar-head{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr}.fslice{order:-1}}
+@media (max-width:600px){.irow{grid-template-columns:40px minmax(0,1fr) 24px}.irow>.itype,.irow>.istat{display:none}.notes{grid-template-columns:1fr}.pick{display:none}.ftab{padding:10px 14px 14px}}
 
 /* chapter 4: journey */
 .journey{position:relative;padding-block:30px 60px}
@@ -444,30 +498,19 @@ footer{padding-block:40px;color:var(--dim);text-align:center}
 
   <div class="wrap ch-head"><div class="ch-card" style="--accent:var(--y)">
     <span class="ch-num" aria-hidden="true">03</span>
-    <div><span class="mono">CHAPTER 03</span><h2 class="split">Selected work</h2><p>Keep scrolling down and the projects move sideways.</p></div>
+    <div><span class="mono">CHAPTER 03</span><h2 class="split">Selected work</h2><p>Five projects across websites, print, packaging and books.</p></div>
   </div></div>
 
-  <section class="hpin" id="work" data-name="03 · Selected work">
-    <div class="wrap hcount mono"><span>Live sites, print and packaging</span><span class="hbar"><i id="hbar"></i></span><span id="hnum">01 / 05</span></div>
-    <div class="hwrap"><div class="htrack" id="htrack">
-      <a class="panel-w" href="https://belvaaseniorcare.com/" target="_blank" rel="noopener" data-art="stationery" data-bg="#0c4f4c" data-cursor="Visit">
-        <div class="art"><canvas></canvas><span class="badge live">Live</span></div>
-        <div class="meta"><div class="row"><h3>Belvaa Senior Care</h3><span class="go">↗</span></div><p>The complete website plus stationery: letterheads, business cards, envelopes and stamps.</p></div></a>
-      <a class="panel-w" href="https://roaha.com/" target="_blank" rel="noopener" data-art="waves" data-bg="#0a1a33" data-cursor="Visit">
-        <div class="art"><canvas></canvas><span class="badge live">Live</span></div>
-        <div class="meta"><div class="row"><h3>Roaha</h3><span class="go">↗</span></div><p>Website for Roaha Infra, designed and taken from concept to launch with the developer.</p></div></a>
-      <div class="panel-w" data-art="coffee" data-bg="#b8865c">
-        <div class="art"><canvas></canvas><span class="badge wip">In progress</span></div>
-        <div class="meta"><div class="row"><h3>WCPC Coffee Table Book</h3></div><p><em>A Legacy Grown by Women</em>, a silver jubilee coffee table book for the Women Coffee Promotion Council.</p></div></div>
-      <div class="panel-w" data-art="pack" data-bg="#22101c">
-        <div class="art"><canvas></canvas><span class="badge">Dubai client</span></div>
-        <div class="meta"><div class="row"><h3>Royal Sabah · Branding &amp; Packaging</h3></div><p>Cigarette pack range in red, blue and gold for a Dubai-based client, with bilingual English and Arabic faces, print-ready.</p></div></div>
-      <a class="panel-w" href="https://www.hackeracademys.com/" target="_blank" rel="noopener" data-art="code" data-bg="#0b0b14" data-cursor="Visit">
-        <div class="art"><canvas></canvas><span class="badge live">Live</span></div>
-        <div class="meta"><div class="row"><h3>Hacker Academy</h3><span class="go">↗</span></div><p>An earlier website and social content project that shows where I started.</p></div></a>
-      <div class="panel-w panel-end">
-        <span class="mono" style="color:var(--muted)">behance.net/roshinirosh</span><b>More work on Behance</b><a class="btn ghost mag" href="https://www.behance.net/roshinirosh" target="_blank" rel="noopener" data-cursor="Open">Open Behance ↗</a></div>
-    </div></div>
+  <section class="wrap archive" id="work" data-name="03 · Selected work">
+    <div class="ar-head"><div><span class="mono ar-eyebrow">the full archive</span><h3 class="ar-title">All work<sup>(05)</sup></h3></div>
+      <p class="ar-sub">Every project, filed in one place. Each folder holds a working slice of the work, so open the ones that catch your eye.</p></div>
+    <div class="ar-bar"><div class="chips" role="group" aria-label="Filter projects"><button type="button" data-f="all" class="on">All <i>5</i></button><button type="button" data-f="web">Website <i>3</i></button><button type="button" data-f="print">Print &amp; stationery <i>1</i></button><button type="button" data-f="pack">Packaging <i>1</i></button><button type="button" data-f="book">Editorial <i>1</i></button><button type="button" data-f="wip">In progress <i>1</i></button></div>
+      <div class="views" role="group" aria-label="View"><button type="button" class="on" data-v="folders">Folders</button><button type="button" data-v="index">Index</button></div></div>
+    <div id="arFolders"><div class="tabs" role="tablist" aria-label="Projects"><button class="ftab on" type="button" role="tab" aria-selected="true" data-p="belvaa" data-cat="web print" style="--fc:#0c4f4c" data-cursor="Open"><b>01</b>Belvaa</button><button class="ftab" type="button" role="tab" aria-selected="false" data-p="roaha" data-cat="web" style="--fc:#0a1a33" data-cursor="Open"><b>02</b>Roaha</button><button class="ftab" type="button" role="tab" aria-selected="false" data-p="wcpc" data-cat="book wip" style="--fc:#6b4226" data-cursor="Open"><b>03</b>WCPC</button><button class="ftab" type="button" role="tab" aria-selected="false" data-p="sabah" data-cat="pack" style="--fc:#22101c" data-cursor="Open"><b>04</b>Royal Sabah</button><button class="ftab" type="button" role="tab" aria-selected="false" data-p="hacker" data-cat="web" style="--fc:#15152a" data-cursor="Open"><b>05</b>Hacker Academy</button><span class="pick mono">pick one →</span></div>
+      <div class="folder" id="folder" style="--fc:#0c4f4c"><article class="fbody enter" data-p="belvaa"><div class="fmarq" aria-hidden="true"><div class="tr"><span>Belvaa</span><i>✦</i><span>Belvaa</span><i>✦</i><span>Belvaa</span><i>✦</i><span>Belvaa</span><i>✦</i><span>Belvaa</span><i>✦</i><span>Belvaa</span><i>✦</i><span>Belvaa</span><i>✦</i><span>Belvaa</span><i>✦</i><span>Belvaa</span><i>✦</i><span>Belvaa</span><i>✦</i><span>Belvaa</span><i>✦</i><span>Belvaa</span><i>✦</i><span>Belvaa</span><i>✦</i><span>Belvaa</span><i>✦</i><span>Belvaa</span><i>✦</i><span>Belvaa</span><i>✦</i></div></div><div class="fgrid"><div class="finfo"><span class="fnum">01 / 05</span><h4>Belvaa Senior Care</h4><span class="mono fmeta">Website + stationery · Live</span><div class="ftags"><span>Website</span><span>Stationery</span><span>Print</span></div><div class="notes"><div class="note"><span class="mono">Note 01</span><b>One identity, every touchpoint</b><p>The same mark and colours run from the website to letterheads, cards, envelopes and stamps.</p></div><div class="note"><span class="mono">Note 02</span><b>Foil-block mark</b><p>The logo mark is made as a copper foil block for stamping and print.</p></div></div><p class="fdesc">The complete website plus brand stationery for a senior care provider in Bangalore.</p><a class="flink mag" href="https://belvaaseniorcare.com/" target="_blank" rel="noopener" data-cursor="Visit">Visit live site ↗</a></div><div class="fslice"><div class="paper"><canvas data-art="stationery" data-bg="#0c4f4c" aria-label="Belvaa Senior Care: animated preview"></canvas><span class="badge live">Live</span><span class="slbl mono">working slice</span></div></div></div></article><article class="fbody" data-p="roaha" hidden><div class="fmarq" aria-hidden="true"><div class="tr"><span>Roaha</span><i>✦</i><span>Roaha</span><i>✦</i><span>Roaha</span><i>✦</i><span>Roaha</span><i>✦</i><span>Roaha</span><i>✦</i><span>Roaha</span><i>✦</i><span>Roaha</span><i>✦</i><span>Roaha</span><i>✦</i><span>Roaha</span><i>✦</i><span>Roaha</span><i>✦</i><span>Roaha</span><i>✦</i><span>Roaha</span><i>✦</i><span>Roaha</span><i>✦</i><span>Roaha</span><i>✦</i><span>Roaha</span><i>✦</i><span>Roaha</span><i>✦</i></div></div><div class="fgrid"><div class="finfo"><span class="fnum">02 / 05</span><h4>Roaha Infra</h4><span class="mono fmeta">Website · Live</span><div class="ftags"><span>Website</span><span>UI</span><span>Developer handoff</span></div><div class="notes"><div class="note"><span class="mono">Note 01</span><b>Concept to launch</b><p>Worked side by side with the developer until the site went live.</p></div><div class="note"><span class="mono">Note 02</span><b>A cinematic first screen</b><p>The home page opens on the brand’s tower against a night sky.</p></div></div><p class="fdesc">Website design for Roaha Infra, taken from first concept to the live site.</p><a class="flink mag" href="https://roaha.com/" target="_blank" rel="noopener" data-cursor="Visit">Visit live site ↗</a></div><div class="fslice"><div class="paper"><canvas data-art="waves" data-bg="#0a1a33" aria-label="Roaha Infra: animated preview"></canvas><span class="badge live">Live</span><span class="slbl mono">working slice</span></div></div></div></article><article class="fbody" data-p="wcpc" hidden><div class="fmarq" aria-hidden="true"><div class="tr"><span>WCPC</span><i>✦</i><span>WCPC</span><i>✦</i><span>WCPC</span><i>✦</i><span>WCPC</span><i>✦</i><span>WCPC</span><i>✦</i><span>WCPC</span><i>✦</i><span>WCPC</span><i>✦</i><span>WCPC</span><i>✦</i><span>WCPC</span><i>✦</i><span>WCPC</span><i>✦</i><span>WCPC</span><i>✦</i><span>WCPC</span><i>✦</i><span>WCPC</span><i>✦</i><span>WCPC</span><i>✦</i><span>WCPC</span><i>✦</i><span>WCPC</span><i>✦</i></div></div><div class="fgrid"><div class="finfo"><span class="fnum">03 / 05</span><h4>WCPC Coffee Table Book</h4><span class="mono fmeta">Coffee table book · In progress</span><div class="ftags"><span>Editorial</span><span>Layout</span><span>Print</span></div><div class="notes"><div class="note"><span class="mono">Note 01</span><b>25 years</b><p>A silver jubilee book for the Women Coffee Promotion Council.</p></div><div class="note"><span class="mono">Note 02</span><b>Grown by women</b><p>Spreads move region by region through the women behind Indian coffee.</p></div></div><p class="fdesc"><em>A Legacy Grown by Women</em>, a coffee table book for WCPC. Still being designed.</p><span class="fsoon">In progress ✦ case study coming soon</span></div><div class="fslice"><div class="paper"><canvas data-art="coffee" data-bg="#b8865c" aria-label="WCPC Coffee Table Book: animated preview"></canvas><span class="badge wip">In progress</span><span class="slbl mono">working slice</span></div></div></div><div class="fmarq wip" aria-hidden="true"><div class="tr"><span>IN PROGRESS ✦ COMING SOON ✦</span><span>IN PROGRESS ✦ COMING SOON ✦</span><span>IN PROGRESS ✦ COMING SOON ✦</span><span>IN PROGRESS ✦ COMING SOON ✦</span><span>IN PROGRESS ✦ COMING SOON ✦</span><span>IN PROGRESS ✦ COMING SOON ✦</span><span>IN PROGRESS ✦ COMING SOON ✦</span><span>IN PROGRESS ✦ COMING SOON ✦</span><span>IN PROGRESS ✦ COMING SOON ✦</span><span>IN PROGRESS ✦ COMING SOON ✦</span></div></div></article><article class="fbody" data-p="sabah" hidden><div class="fmarq" aria-hidden="true"><div class="tr"><span>Royal Sabah</span><i>✦</i><span>Royal Sabah</span><i>✦</i><span>Royal Sabah</span><i>✦</i><span>Royal Sabah</span><i>✦</i><span>Royal Sabah</span><i>✦</i><span>Royal Sabah</span><i>✦</i><span>Royal Sabah</span><i>✦</i><span>Royal Sabah</span><i>✦</i><span>Royal Sabah</span><i>✦</i><span>Royal Sabah</span><i>✦</i><span>Royal Sabah</span><i>✦</i><span>Royal Sabah</span><i>✦</i><span>Royal Sabah</span><i>✦</i><span>Royal Sabah</span><i>✦</i><span>Royal Sabah</span><i>✦</i><span>Royal Sabah</span><i>✦</i></div></div><div class="fgrid"><div class="finfo"><span class="fnum">04 / 05</span><h4>Royal Sabah</h4><span class="mono fmeta">Branding + packaging · Dubai client</span><div class="ftags"><span>Packaging</span><span>Branding</span><span>Print-ready</span></div><div class="notes"><div class="note"><span class="mono">Note 01</span><b>Three variants, one system</b><p>Red, Blue and Gold share one layout and change only the colour band.</p></div><div class="note"><span class="mono">Note 02</span><b>Bilingual faces</b><p>English on one face, Arabic on the other, with the health warning in both.</p></div></div><p class="fdesc">A cigarette pack range for a Dubai-based client, delivered as a print-ready retail system.</p><span class="fsoon">Print work · no live link</span></div><div class="fslice"><div class="paper"><canvas data-art="pack" data-bg="#22101c" aria-label="Royal Sabah: animated preview"></canvas><span class="badge">Dubai client</span><span class="slbl mono">working slice</span></div></div></div></article><article class="fbody" data-p="hacker" hidden><div class="fmarq" aria-hidden="true"><div class="tr"><span>Hacker Academy</span><i>✦</i><span>Hacker Academy</span><i>✦</i><span>Hacker Academy</span><i>✦</i><span>Hacker Academy</span><i>✦</i><span>Hacker Academy</span><i>✦</i><span>Hacker Academy</span><i>✦</i><span>Hacker Academy</span><i>✦</i><span>Hacker Academy</span><i>✦</i><span>Hacker Academy</span><i>✦</i><span>Hacker Academy</span><i>✦</i><span>Hacker Academy</span><i>✦</i><span>Hacker Academy</span><i>✦</i><span>Hacker Academy</span><i>✦</i><span>Hacker Academy</span><i>✦</i><span>Hacker Academy</span><i>✦</i><span>Hacker Academy</span><i>✦</i></div></div><div class="fgrid"><div class="finfo"><span class="fnum">05 / 05</span><h4>Hacker Academy</h4><span class="mono fmeta">Website + social · Live</span><div class="ftags"><span>Website</span><span>Social media</span></div><div class="notes"><div class="note"><span class="mono">Note 01</span><b>Website and social</b><p>Responsive pages, then the same identity carried into social posts.</p></div><div class="note"><span class="mono">Note 02</span><b>Where I started</b><p>An earlier project. My approach has grown a lot since.</p></div></div><p class="fdesc">Website design and digital content for Hacker Academy.</p><a class="flink mag" href="https://www.hackeracademys.com/" target="_blank" rel="noopener" data-cursor="Visit">Visit live site ↗</a></div><div class="fslice"><div class="paper"><canvas data-art="code" data-bg="#0b0b14" aria-label="Hacker Academy: animated preview"></canvas><span class="badge live">Live</span><span class="slbl mono">working slice</span></div></div></div></article></div></div>
+    <div class="ar-index" id="arIndex" hidden><div class="irow ihead mono" aria-hidden="true"><span>No.</span><span>Project</span><span class="itype">Type</span><span class="istat">Status</span><span></span></div><button class="irow" type="button" data-p="belvaa" data-cat="web print" data-art="stationery" data-bg="#0c4f4c" data-cursor="Open"><span class="mono">01</span><span class="iname">Belvaa Senior Care</span><span class="itype">Website · Stationery</span><span class="istat mono">Live</span><span class="iarr">→</span></button><button class="irow" type="button" data-p="roaha" data-cat="web" data-art="waves" data-bg="#0a1a33" data-cursor="Open"><span class="mono">02</span><span class="iname">Roaha Infra</span><span class="itype">Website</span><span class="istat mono">Live</span><span class="iarr">→</span></button><button class="irow" type="button" data-p="wcpc" data-cat="book wip" data-art="coffee" data-bg="#b8865c" data-cursor="Open"><span class="mono">03</span><span class="iname">WCPC Coffee Table Book</span><span class="itype">Editorial</span><span class="istat mono">In progress</span><span class="iarr">→</span></button><button class="irow" type="button" data-p="sabah" data-cat="pack" data-art="pack" data-bg="#22101c" data-cursor="Open"><span class="mono">04</span><span class="iname">Royal Sabah</span><span class="itype">Packaging</span><span class="istat mono">Print-ready</span><span class="iarr">→</span></button><button class="irow" type="button" data-p="hacker" data-cat="web" data-art="code" data-bg="#0b0b14" data-cursor="Open"><span class="mono">05</span><span class="iname">Hacker Academy</span><span class="itype">Website · Social</span><span class="istat mono">Live</span><span class="iarr">→</span></button></div>
+    <canvas class="ipreview" id="ipreview" aria-hidden="true"></canvas>
+    <div class="ar-foot mono"><span>Filed</span><b>05</b><span>projects · more on Behance</span><a class="btn ghost mag" href="https://www.behance.net/roshinirosh" target="_blank" rel="noopener" data-cursor="Open">Open Behance ↗</a></div>
   </section>
 
   <div class="wrap ch-head"><div class="ch-card" style="--accent:var(--c)">
@@ -569,11 +612,6 @@ footer{padding-block:40px;color:var(--dim);text-align:center}
     b.addEventListener('pointermove', e => { if (reduce) return; const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .3}px,${(e.clientY - r.top - r.height / 2) * .4}px)`; });
     b.addEventListener('pointerleave', () => { b.style.transition = 'transform .5s cubic-bezier(.3,1.6,.5,1)'; b.style.transform = ''; setTimeout(() => b.style.transition = '', 500); });
   });
-  // 3D tilt on project panels
-  $$('.panel-w').forEach(p => {
-    p.addEventListener('pointermove', e => { if (reduce) return; const r = p.getBoundingClientRect(); p.style.transform = `perspective(900px) rotateY(${((e.clientX - r.left) / r.width - .5) * 8}deg) rotateX(${-((e.clientY - r.top) / r.height - .5) * 8}deg)`; });
-    p.addEventListener('pointerleave', () => p.style.transform = '');
-  });
 
   // typing effect
   const words = ['brand identities', 'websites', 'stationery', 'packaging', 'coffee table books', 'pitch decks'], typed = $('#typed');
@@ -649,7 +687,7 @@ footer{padding-block:40px;color:var(--dim);text-align:center}
   addEventListener('scroll', () => { const h = document.documentElement.scrollHeight - innerHeight; barTop.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; }, { passive: true });
 
   /* ---------- project cover animations ---------- */
-  const arts = $$('.panel-w[data-art]').map(w => ({ c: $('canvas', w), w, kind: w.dataset.art, bg: w.dataset.bg, hover: 0, on: false, time: Math.random() * 10 }));
+  const arts = $$('canvas[data-art]').map(c => ({ c, w: c.parentElement, kind: c.dataset.art, bg: c.dataset.bg, hover: 0, on: false, time: Math.random() * 10 }));
   arts.forEach(a => { a.ctx = a.c.getContext('2d'); a.w.addEventListener('pointerenter', () => a.on = true); a.w.addEventListener('pointerleave', () => a.on = false); });
   const sizeArts = () => arts.forEach(a => { const r = a.c.getBoundingClientRect(), d = devicePixelRatio || 1; a.c.width = r.width * d; a.c.height = r.height * d; a.ctx.setTransform(d, 0, 0, d, 0, 0); a.W = r.width; a.H = r.height; });
   sizeArts(); addEventListener('resize', sizeArts);
@@ -933,6 +971,53 @@ footer{padding-block:40px;color:var(--dim);text-align:center}
     requestAnimationFrame(frame);
   })();
 
+
+  // chapter 3: the project archive — filter chips, folders with a working slice, and an index with hover previews
+  (() => {
+    const root = $('#work'), tabs = $$('.ftab', root), bodies = $$('.fbody', root), rows = $$('.irow[data-p]', root), folder = $('#folder');
+    const prev = $('#ipreview'), pc = prev.getContext('2d');
+    let cur = tabs[0].dataset.p, filt = 'all';
+    $$('.finfo, .notes', root).forEach(g => [...g.children].forEach((c, k) => c.style.setProperty('--k', k)));
+    const refresh = () => dispatchEvent(new Event('resize'));
+    const replay = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+    const open = p => {
+      cur = p; const tab = tabs.find(t => t.dataset.p === p);
+      tabs.forEach(t => { t.classList.toggle('on', t === tab); t.setAttribute('aria-selected', t === tab); });
+      folder.style.setProperty('--fc', tab.style.getPropertyValue('--fc'));
+      bodies.forEach(b => { b.hidden = b.dataset.p !== p; if (!b.hidden && !reduce) replay(b, 'enter'); });
+      refresh();
+    };
+    tabs.forEach(t => t.addEventListener('click', () => open(t.dataset.p)));
+    const setView = v => {
+      $$('.views button', root).forEach(b => b.classList.toggle('on', b.dataset.v === v));
+      $('#arFolders').hidden = v !== 'folders'; $('#arIndex').hidden = v !== 'index';
+      if (v === 'index') { let k = 0; rows.forEach(r => { if (!r.classList.contains('hide')) { r.style.setProperty('--k', k++); if (!reduce) replay(r, 'in'); } }); }
+      else open(cur);
+      refresh();
+      const bar = $('.ar-bar', root), top = bar.getBoundingClientRect().top;
+      if (top < 80 || top > innerHeight * .45) scrollTo({ top: scrollY + top - 90, behavior: 'instant' });
+    };
+    $$('.views button', root).forEach(b => b.addEventListener('click', () => setView(b.dataset.v)));
+    const ok = el => filt === 'all' || el.dataset.cat.split(' ').includes(filt);
+    $$('.chips button', root).forEach(b => b.addEventListener('click', () => {
+      filt = b.dataset.f; $$('.chips button', root).forEach(x => x.classList.toggle('on', x === b));
+      let k = 0; tabs.forEach(t => { const s = ok(t); t.classList.toggle('hide', !s); if (s && !reduce) { t.style.animation = 'none'; void t.offsetWidth; t.style.animation = `arIn .5s ${k++ * 60}ms cubic-bezier(.2,.8,.2,1) both`; } });
+      k = 0; rows.forEach(r => { const s = ok(r); r.classList.toggle('hide', !s); if (s) { r.style.setProperty('--k', k++); if (!reduce) replay(r, 'in'); } });
+      if (!ok(tabs.find(t => t.dataset.p === cur))) { const f = tabs.find(ok); if (f) open(f.dataset.p); }
+      refresh();
+    }));
+    rows.forEach(r => r.addEventListener('click', () => { prev.classList.remove('on'); hov = null; setView('folders'); open(r.dataset.p); $('#arFolders').scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+    // index: a live preview of the project follows the cursor
+    let hov = null, pt = 0;
+    const d = devicePixelRatio || 1; prev.width = 260 * d; prev.height = 195 * d; pc.setTransform(d, 0, 0, d, 0, 0);
+    rows.forEach(r => {
+      r.addEventListener('pointerenter', () => { if (!fine) return; hov = r; prev.classList.add('on'); });
+      r.addEventListener('pointerleave', () => { hov = null; prev.classList.remove('on'); });
+      r.addEventListener('pointermove', e => { prev.style.left = Math.min(innerWidth - 280, e.clientX + 24) + 'px'; prev.style.top = e.clientY - 98 + 'px'; });
+    });
+    (function loop() { if (hov) { pt += 1 / 60; pc.fillStyle = hov.dataset.bg; pc.fillRect(0, 0, 260, 195); D[hov.dataset.art](pc, 260, 195, pt, 1); } requestAnimationFrame(loop); })();
+  })();
+
   // copy email
   const copy = $('#copy');
   copy.addEventListener('click', () => { const email = 'roshinirosh862@gmail.com';
@@ -993,12 +1078,9 @@ footer{padding-block:40px;color:var(--dim);text-align:center}
     if (i < cards.length - 1) gsap.to(c, { scale: .9, '--shade': .75, ease: 'none', scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top 20%', scrub: true } });
   });
 
-  // chapter 3: sideways gallery, pinned
-  const track = $('#htrack'), hbar = $('#hbar'), hnum = $('#hnum'), panels = $$('.panel-w', track);
-  const dist = () => Math.max(0, track.scrollWidth - innerWidth);
-  gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#work', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: .8, invalidateOnRefresh: true,
-    onUpdate: s => { hbar.style.transform = `scaleX(${s.progress})`; hnum.textContent = String(Math.min(panels.length - 1, Math.floor(s.progress * (panels.length - 1)) + 1)).padStart(2, '0') + ' / ' + String(panels.length - 1).padStart(2, '0'); } } });
-  gsap.from(panels, { y: 100, opacity: 0, rotate: 3, stagger: .08, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '#work', start: 'top 70%', toggleActions: 'play none none reverse' } });
+  // chapter 3: archive controls and folder slide in from the right, like papers being filed
+  gsap.from('#work .chips button, #work .views, #work .ftab', { x: 40, scale: .9, opacity: 0, stagger: .05, duration: .7, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: '#work', start: 'top 75%' } });
+  gsap.from('#folder', { y: 90, opacity: 0, duration: 1, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: '#folder', start: 'top 90%' } });
 
   // chapter 4: the line draws, a dot travels, roles slide in from alternating sides
   gsap.fromTo('#jfill', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.jitems', start: 'top 60%', end: 'bottom 60%', scrub: true } });
