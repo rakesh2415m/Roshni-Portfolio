@@ -352,8 +352,8 @@ h1.big .hl{background:var(--pink);border:2px solid var(--ink);border-radius:14px
 /* ---------- CASE STUDY pages (one per project) ---------- */
 .csbar{position:fixed;left:0;top:0;height:5px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--cc,var(--ink));z-index:70;pointer-events:none;border-right:2px solid var(--ink)}
 .cs-hero{padding-top:8px}
-.back{display:inline-flex;align-items:center;gap:8px;font:700 14px var(--f);text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:7px 14px 7px 10px;background:var(--paper);box-shadow:3px 3px 0 var(--ink);transition:transform .15s}
-.back:hover{transform:translateX(-4px)}
+.csback{display:inline-flex;align-items:center;gap:8px;font:700 14px var(--f);text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:7px 14px 7px 10px;background:var(--paper);box-shadow:3px 3px 0 var(--ink);transition:transform .15s}
+.csback:hover{transform:translateX(-4px)}
 .cs-top{display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:end;margin:26px 0 30px}
 .cs-top .mono{display:inline-block;background:var(--cc);border:1.5px solid var(--ink);border-radius:999px;padding:4px 11px}
 .cs-h{font:900 clamp(46px,8.4vw,124px)/.9 var(--f);letter-spacing:-.05em;margin:16px 0 0;user-select:none}
@@ -798,7 +798,7 @@ h1.big .hl{background:var(--pink);border:2px solid var(--ink);border-radius:14px
   const RR = ['-1.2deg', '1deg', '-.6deg', '.9deg', '-1deg', '1.3deg'];
   const caseHTML = (p, i) => { const c = CS[p.id], nx = P[(i + 1) % P.length];
     return `<div class="view cs" id="v-${p.id}" data-title="${esc(p.name)}" style="--cc:${p.c}">
-    <section class="wrap cs-hero"><a class="back" href="#projects">← all projects</a>
+    <section class="wrap cs-hero"><a class="csback" href="#projects">← all projects</a>
       <div class="cs-top"><div><span class="mono">case ${p.n} / 0${P.length} · ${p.tags.join(' · ')}</span><h1 class="cs-h">${split(c.title || p.name)}</h1></div><p class="cs-lede">${esc(c.lede)}</p></div>
       <div class="cs-meta">${c.meta.map(([k, v], j) => `<div class="card" style="--r:${RR[j]}"><span class="mono">${k}</span><b>${esc(v)}</b></div>`).join('')}</div>
       <div class="cs-cover card"><canvas data-art="${p.art}" data-bg="${p.bg}" aria-label="${esc(p.name)}: live preview"></canvas><span class="pill sticker">${c.sticker}</span>${p.link ? `<a class="btn ink hint" style="color:#fff;background:var(--ink)" href="${p.link}" target="_blank" rel="noopener">Visit live site ↗</a>` : ''}</div></section>
