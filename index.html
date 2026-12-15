@@ -27,6 +27,26 @@ h1,h2,h3{font-family:var(--disp);font-weight:500;letter-spacing:-.03em;margin:0}
 .logo .en b{color:var(--ink);position:relative}
 .logo .en b::after{content:"";position:absolute;left:50%;top:-1px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 1.5px var(--ink)}
 .logo .sw{position:absolute;left:-2px;right:-6px;bottom:-7px;height:8px}
+/* opening intro (once per visit) */
+.pl{display:none}
+html[data-pl] .pl{display:block;position:fixed;inset:0;z-index:2147483000;pointer-events:auto}
+html[data-pl] body{overflow:hidden}
+.pl-c{position:absolute;inset:0;background:#000;display:grid;place-items:center}
+.pl-s{display:grid;place-items:center}.pl-s>*{grid-area:1/1}
+.pl-w{display:inline-flex;align-items:center;gap:.36em;font:400 clamp(30px,2.75vw + 20px,64px)/1 var(--disp);letter-spacing:-.02em;color:#fff;white-space:nowrap;opacity:0;transform-origin:50% 400%}
+.pl-w::before{content:"";flex:none;width:.22em;height:.22em;border-radius:50%;background:var(--acc)}
+.pl-logo{opacity:0;transform-origin:50% 400%;scale:1.9}
+.pl-logo .ur{color:#9a9da6}.pl-logo .en,.pl-logo .en b{color:#fff}.pl-logo .en b::after{box-shadow:0 0 0 1.5px #000}
+html[data-pl=run] .pl-w,html[data-pl=exit] .pl-w{animation:pl-in var(--in,200ms) cubic-bezier(.22,1,.36,1) var(--s) both,pl-out 160ms cubic-bezier(.55,0,.45,1) var(--e) forwards}
+html[data-pl=run] .pl-logo,html[data-pl=exit] .pl-logo{animation:pl-in 260ms cubic-bezier(.22,1,.36,1) 1420ms both}
+html[data-pl=exit] .pl-s{animation:pl-lift 220ms cubic-bezier(.55,0,.45,1) forwards}
+html[data-pl=exit] .pl-c{animation:pl-cur 600ms cubic-bezier(.76,0,.24,1) forwards}
+@keyframes pl-in{from{opacity:0;transform:translateY(.32em) rotate(4deg)}to{opacity:1;transform:none}}
+@keyframes pl-out{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-.32em) rotate(-4deg)}}
+@keyframes pl-lift{to{opacity:0;transform:translateY(-.5em)}}
+@keyframes pl-cur{from{clip-path:ellipse(150% 140% at 50% 0)}to{clip-path:ellipse(150% 0% at 50% 0)}}
+@keyframes pl-fo{to{opacity:0}}
+@media (prefers-reduced-motion:reduce){.pl-w{display:none}html[data-pl=run] .pl-logo,html[data-pl=exit] .pl-logo{animation:fade .2s ease-out both}html[data-pl=exit] .pl-s{animation:none}html[data-pl=exit] .pl-c{animation:pl-fo .3s ease-out forwards}}
 .nav{display:flex;gap:clamp(18px,3vw,42px)}
 .nav{position:relative}
 .nav::before{content:"";position:absolute;inset:-2px -14px -34px;z-index:1;background:#fff;pointer-events:none}
@@ -149,6 +169,7 @@ html.cv .pill{top:calc(var(--ct) + 780 * var(--u));bottom:auto;transform-origin:
 @media (prefers-reduced-motion:reduce){.card .cin::after{transition:none}}
 @media (hover:hover) and (min-width:981px){.fan a.card:hover,.fan a.card:focus-visible{translate:0 calc(-12 * var(--u))}}
 .card.dm{pointer-events:none}.card.dm .cin{background:#e2eaf4}
+html:is([data-pl=wait],[data-pl=run]) body.intro :not(.pl,.pl *){animation-play-state:paused!important}
 body.intro .cin{animation:fade .42s var(--ee) backwards;animation-delay:calc(.25s + var(--d) * 1ms)}
 body.intro .top{animation:fade .48s var(--ee) backwards}body.intro .arc{animation:fade .6s .1s var(--ee) backwards}
 body.intro #v-home .ttl{animation:rise8 .56s .06s var(--ee) backwards}
@@ -295,6 +316,15 @@ body.leaving.mob .card:not(.pk) .cin{transform:none;opacity:1}
 </style>
 </head>
 <body>
+<div class="pl" id="pl" aria-hidden="true"><div class="pl-c"><div class="pl-s">
+  <span class="pl-w" style="--s:0ms;--e:540ms;--in:320ms">Namaskara</span><span class="pl-w" style="--s:660ms;--e:920ms">Hello</span><span class="pl-w" style="--s:1040ms;--e:1300ms">Marhaba</span>
+  <span class="logo pl-logo"><span class="ur">shaik</span><span class="en">Rosh<b>ı</b>ni</span></span>
+</div></div></div>
+<script>(function(){var d=document.documentElement,seen=false;try{seen=!!sessionStorage.getItem('rs:pl');sessionStorage.setItem('rs:pl','1')}catch(e){}
+if(seen||navigator.webdriver&&!/[?&]pl=1/.test(location.search))return;d.setAttribute('data-pl','wait');
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=0,go=function(){if(d.getAttribute('data-pl')!=='wait')return;d.setAttribute('data-pl','run');
+setTimeout(function(){d.setAttribute('data-pl','exit');dispatchEvent(new Event('pl:exit'))},rm?500:1950);setTimeout(function(){d.removeAttribute('data-pl')},rm?850:2600)};
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go,go);setTimeout(go,500);setTimeout(function(){if(d.hasAttribute('data-pl')){d.removeAttribute('data-pl');dispatchEvent(new Event('pl:exit'))}},8000)})();</script>
 <header class="top">
   <button class="mbtn" id="mbtn" type="button" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h16"/></svg></button>
   <a class="logo" href="#home" aria-label="Roshini, home"><span class="ur" aria-hidden="true">shaik</span><span class="en">Rosh<b>ı</b>ni</span><svg class="sw" viewBox="0 0 120 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5C30 1 70 1 118 4" fill="none" stroke="#b9bcc4" stroke-width="2" stroke-linecap="round"/></svg></a>
@@ -569,7 +599,8 @@ body.leaving.mob .card:not(.pk) .cin{transform:none;opacity:1}
     say(ok ? 'Email copied!' : EMAIL, 2400); });
 
   const top = $('.top'); addEventListener('scroll', () => top.classList.toggle('sc', scrollY > 6), { passive: true });
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && (location.hash.slice(1) || 'home') === 'home') { document.body.classList.add('intro'); setTimeout(() => document.body.classList.remove('intro'), 2200); }
+  const intro = () => { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && (location.hash.slice(1) || 'home') === 'home') { document.body.classList.add('intro'); setTimeout(() => document.body.classList.remove('intro'), 2200); } };
+  if (document.documentElement.hasAttribute('data-pl')) { document.body.classList.add('intro'); addEventListener('pl:exit', () => { setTimeout(() => document.body.classList.remove('intro'), 2200); }, { once: true }); } else intro();
   show(); if (document.fonts) document.fonts.ready.then(mfan);
 })();
 </script>
