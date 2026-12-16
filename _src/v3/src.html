@@ -2,7 +2,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&family=Outfit:wght@300;400;500&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Caveat:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
 <style>
 :root{--u:.9px;--ct:0px;--ee:cubic-bezier(.22,1,.36,1);--ink:#0e0f12;--grey:#6c7078;--soft:#f3f4f6;--line:#e8e9ec;--acc:#8ef05a;--c1:#5b7fe0;--c2:#e06e6e;--c3:#b77ce6;--c4:#58c878;--c5:#eebd3d;--disp:"Sora",system-ui,sans-serif;--f:"Outfit",system-ui,sans-serif}
 *{box-sizing:border-box}
@@ -16,7 +16,6 @@ h1,h2,h3{font-family:var(--disp);font-weight:500;letter-spacing:-.03em;margin:0}
 .top{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:34px clamp(18px,5vw,72px) 22px;background:#fff;transition:box-shadow .2s}
 .top.sc{box-shadow:0 1px 0 var(--line),0 8px 24px -18px rgba(0,0,0,.25)}
 .logo:hover{opacity:.8}.logo{transition:opacity .3s ease-out;position:relative;display:inline-flex;flex-direction:column;align-items:flex-start;text-decoration:none;line-height:1}
-.logo .ur{font:600 22px/1 "Caveat",cursive;margin:0 0 -3px 3px;color:var(--grey);transform:rotate(-4deg)}
 .logo .en{font:700 30px/1 "Bricolage Grotesque",var(--disp);letter-spacing:-.045em;font-variation-settings:"opsz" 96}
 .logo .en b{color:var(--ink);position:relative}
 .logo .en b::after{content:"";position:absolute;left:50%;top:-1px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 1.5px var(--ink)}
@@ -30,7 +29,7 @@ html[data-pl] body{overflow:hidden}
 .pl-w{display:inline-flex;align-items:center;gap:.36em;font:400 clamp(30px,2.75vw + 20px,64px)/1 var(--disp);letter-spacing:-.02em;color:#fff;white-space:nowrap;opacity:0;transform-origin:50% 400%}
 .pl-w::before{content:"";flex:none;width:.22em;height:.22em;border-radius:50%;background:var(--acc)}
 .pl-logo{opacity:0;transform-origin:50% 400%;scale:1.9}
-.pl-logo .ur{color:#9a9da6}.pl-logo .en,.pl-logo .en b{color:#fff}.pl-logo .en b::after{box-shadow:0 0 0 1.5px #000}
+.pl-logo .en,.pl-logo .en b{color:#fff}.pl-logo .en b::after{box-shadow:0 0 0 1.5px #000}
 html[data-pl=run] .pl-w,html[data-pl=exit] .pl-w{animation:pl-in var(--in,200ms) cubic-bezier(.22,1,.36,1) var(--s) both,pl-out 160ms cubic-bezier(.55,0,.45,1) var(--e) forwards}
 html[data-pl=run] .pl-logo,html[data-pl=exit] .pl-logo{animation:pl-in 260ms cubic-bezier(.22,1,.36,1) 1420ms both}
 html[data-pl=exit] .pl-s{animation:pl-lift 220ms cubic-bezier(.55,0,.45,1) forwards}
@@ -311,7 +310,7 @@ body.leaving.mob .card:not(.pk) .cin{transform:none;opacity:1}
 
 <div class="pl" id="pl" aria-hidden="true"><div class="pl-c"><div class="pl-s">
   <span class="pl-w" style="--s:0ms;--e:540ms;--in:320ms">Namaskara</span><span class="pl-w" style="--s:660ms;--e:920ms">Hello</span><span class="pl-w" style="--s:1040ms;--e:1300ms">Marhaba</span>
-  <span class="logo pl-logo"><span class="ur">shaik</span><span class="en">Rosh<b>ı</b>ni</span></span>
+  <span class="logo pl-logo"><span class="en">Rosh<b>ı</b>ni</span></span>
 </div></div></div>
 <script>(function(){var d=document.documentElement,seen=false;try{seen=!!sessionStorage.getItem('rs:pl');sessionStorage.setItem('rs:pl','1')}catch(e){}
 if(seen||navigator.webdriver&&!/[?&]pl=1/.test(location.search))return;d.setAttribute('data-pl','wait');
@@ -320,7 +319,7 @@ setTimeout(function(){d.setAttribute('data-pl','exit');dispatchEvent(new Event('
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go,go);setTimeout(go,500);setTimeout(function(){if(d.hasAttribute('data-pl')){d.removeAttribute('data-pl');dispatchEvent(new Event('pl:exit'))}},8000)})();</script>
 <header class="top">
   <button class="mbtn" id="mbtn" type="button" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h16"/></svg></button>
-  <a class="logo" href="#home" aria-label="Roshini, home"><span class="ur" aria-hidden="true">shaik</span><span class="en">Rosh<b>ı</b>ni</span><svg class="sw" viewBox="0 0 120 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5C30 1 70 1 118 4" fill="none" stroke="#b9bcc4" stroke-width="2" stroke-linecap="round"/></svg></a>
+  <a class="logo" href="#home" aria-label="Roshini, home"><span class="en">Rosh<b>ı</b>ni</span><svg class="sw" viewBox="0 0 120 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5C30 1 70 1 118 4" fill="none" stroke="#b9bcc4" stroke-width="2" stroke-linecap="round"/></svg></a>
   <nav class="nav" aria-label="Main"></nav>
   <a class="collab" href="#contact"><b>Let’s talk</b><span class="arw"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
 </header>
