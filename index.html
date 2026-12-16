@@ -73,6 +73,24 @@ body[data-v="home"] .nav{visibility:hidden}
 .sub{color:var(--grey);font-weight:300;font-size:clamp(17px,1.5vw,20px);max-width:34ch}
 .ttl{font-size:clamp(40px,5.4vw,76px);line-height:1.02}
 
+/* desktop: every main page fits one screen (case pages and phones may scroll) */
+@media (min-width:981px){
+  #v-home.view{height:100svh;min-height:0;overflow:hidden}
+  #v-work,#v-experience,#v-about,#v-contact{height:100svh;min-height:0;overflow:hidden;padding-top:min(130px,14svh);padding-bottom:116px}
+  #v-work.on{display:flex;flex-direction:column}
+  #v-work .head{flex:none;margin-bottom:min(44px,3.4svh)}
+  #v-work .ttl{font-size:min(clamp(40px,5.4vw,76px),8svh)}
+  #v-work .grid{flex:1;min-height:0;grid-template-rows:1fr 1fr;row-gap:min(22px,2.4svh)}
+  #v-work .tile{display:flex;flex-direction:column;min-height:0}
+  #v-work .tile .im{flex:1;min-height:0;aspect-ratio:auto}
+  #v-work .tile h3{font-size:min(21px,2.4svh);margin:min(14px,1.3svh) 0 2px}
+  #v-work .tile p{font-size:min(15px,1.8svh)}
+  .exp,.about{min-height:0;height:100%}
+  #v-about .ph{max-width:min(380px,calc((100svh - 260px) * .8))}
+  #v-about .ttl,#v-experience .ttl,#v-contact .ttl{font-size:min(clamp(40px,5.4vw,76px),9svh)}
+  #v-contact{display:none}#v-contact.on{display:flex;flex-direction:column;align-items:center;justify-content:center}
+  #v-contact .ttl{margin-top:0}
+}
 /* services: rolling list + drifting band */
 #v-services{--bh:clamp(190px,30vh,320px);position:relative;overflow:hidden;height:100svh;min-height:0;padding-bottom:var(--bh)}
 #v-services.on{display:flex;flex-direction:column}
@@ -144,7 +162,7 @@ html.cv #v-home .ttl{position:absolute;left:50%;top:calc(var(--ct) + 220 * var(-
 html.cv #v-home .sub{position:absolute;left:50%;top:calc(var(--ct) + 386 * var(--u));width:calc(680 * var(--u));margin:0 0 0 calc(-340 * var(--u));max-width:none;font-size:calc(22 * var(--u))}
 html.cv .soc{position:absolute;left:0;right:0;top:calc(var(--ct) + 478 * var(--u));margin:0}
 html.cv .fan{top:var(--ct);bottom:auto}
-html.cv .pill{top:calc(var(--ct) + 780 * var(--u));bottom:auto;transform-origin:50% 0;transform:translateX(-50%) scale(var(--us,1))}
+html.cv .pill{top:calc(var(--ct) + 780 * var(--u));bottom:auto;transform-origin:50% 0;transform:translateX(-50%) scale(var(--us,1))}html.cv body:not([data-v=home]) .pill{top:auto;bottom:22px;transform-origin:50% 100%}
 #v-home .ttl,#v-home .sub{text-wrap:balance}
 .soc{display:flex;justify-content:center;gap:0;margin-top:26px}
 .soc a{display:grid;place-items:center;width:52px;height:34px;color:var(--grey);border-right:1px solid var(--line);transition:color .2s}
@@ -252,6 +270,18 @@ body.leaving.mob .card:not(.pk) .cin{transform:none;opacity:1}
 .btns{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:34px}
 .btns a,.btns button{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:99px;border:1px solid var(--line);background:#fff;text-decoration:none;font-size:16px;transition:background .2s}
 .btns a:hover,.btns button:hover{background:var(--soft)}
+.mailbtn{display:inline-flex;align-items:center;gap:14px;margin-top:32px;padding:16px 22px 16px 18px;border-radius:99px;background:var(--ink);color:#fff;text-decoration:none;font:500 clamp(17px,2vw,24px)/1 var(--disp);letter-spacing:-.02em;max-width:100%;transition:transform .25s var(--ee),box-shadow .25s}
+.mailbtn svg{width:1.15em;height:1.15em;flex:none;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mailbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mailbtn b{display:grid;place-items:center;flex:none;width:1.6em;height:1.6em;border-radius:50%;background:var(--acc);color:var(--ink);font-size:.8em;transition:transform .25s var(--ee)}
+.mailbtn:hover{transform:translateY(-2px);box-shadow:0 12px 26px -14px rgba(0,0,0,.45)}.mailbtn:hover b{transform:rotate(45deg)}
+.btns{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;gap:10px;margin-top:18px}
+.btns a{justify-content:center}
+.btns svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;color:var(--grey)}
+.btns a:hover svg{color:var(--ink)}
+@media (max-width:640px){.btns{grid-template-columns:1fr 1fr;width:100%;max-width:400px;margin-inline:auto}.btns a{padding:12px 10px;font-size:15px}.mailbtn{width:100%;max-width:400px;justify-content:center;padding:15px 16px;font-size:16px;gap:10px}}
+.btns span{white-space:nowrap}
+@media (max-width:380px){.mailbtn{font-size:14.5px;padding:14px 12px;gap:8px}.mailbtn b{display:none}.btns{grid-template-columns:repeat(3,1fr);gap:8px}.btns a:first-child{grid-column:1/-1}.btns a{font-size:14px;padding:11px 6px;gap:6px}.btns a:not(:first-child) svg{display:none}}
 
 /* mobile menu */
 .mnav{position:fixed;inset:0;z-index:60;display:none;background:rgba(255,255,255,.6);backdrop-filter:blur(10px)}
@@ -387,12 +417,12 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go,go);setTime
 
   <section class="view" id="v-contact" data-v="contact">
     <h2 class="ttl">Have a brand or a role in mind?</h2>
-    <a class="big" href="mailto:roshinirosh862@gmail.com">roshinirosh862@gmail.com</a>
+    <a class="mailbtn" href="mailto:roshinirosh862@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg><span>roshinirosh862@gmail.com</span><b aria-hidden="true">↗</b></a>
     <div class="btns">
-      <a href="tel:+917892401826">Call +91 78924 01826</a>
-      <a href="https://www.linkedin.com/in/sroshini/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a href="https://www.behance.net/roshinirosh" target="_blank" rel="noopener">Open Behance ↗</a>
-      <a href="https://www.instagram.com/_roshini_rosh_/" target="_blank" rel="noopener">Instagram ↗</a>
+      <a href="tel:+917892401826"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>+91 78924 01826</span></a>
+      <a href="https://www.linkedin.com/in/sroshini/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><span>LinkedIn</span></a>
+      <a href="https://www.behance.net/roshinirosh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6h5a3 3 0 0 1 0 6h-5zM2.5 12h5.5a3 3 0 0 1 0 6H2.5z"/><path d="M14 14.5h7.5a3.75 3.75 0 1 0-1.2 2.75M15 7.5h5"/></svg><span>Behance</span></a>
+      <a href="https://www.instagram.com/_roshini_rosh_/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8v.01"/></svg><span>Instagram</span></a>
     </div>
     <p class="sub" style="margin:28px auto 0">Open to full-time roles, freelance and relocation.</p>
   </section>
