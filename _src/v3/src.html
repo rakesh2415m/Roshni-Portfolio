@@ -82,6 +82,14 @@ body[data-v="home"] .nav{visibility:hidden}
   #v-contact{display:none}#v-contact.on{display:flex;flex-direction:column;align-items:center;justify-content:center}
   #v-contact .ttl{margin-top:0}
 }
+/* tablets in portrait: centre the short pages in the screen */
+@media (min-width:600px) and (max-width:980px){
+  #v-contact.on,#v-experience.on{display:flex;flex-direction:column;justify-content:center;min-height:100svh;padding-top:110px;padding-bottom:120px}
+  #v-contact.on{align-items:center}
+  #v-contact .ttl{margin-top:0}
+  #v-experience .exp{width:100%;max-width:640px;margin:0 auto}
+  #v-about .about{max-width:640px;margin:0 auto}
+}
 /* services: rolling list + drifting band */
 #v-services{--bh:clamp(190px,30vh,320px);position:relative;overflow:hidden;height:100svh;min-height:0;padding-bottom:var(--bh)}
 #v-services.on{display:flex;flex-direction:column}
