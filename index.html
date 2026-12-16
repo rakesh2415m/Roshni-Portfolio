@@ -78,6 +78,8 @@ body[data-v="home"] .nav{visibility:hidden}
   #v-home.view{height:100svh;min-height:0;overflow:hidden}
   #v-experience,#v-about,#v-contact{height:100svh;min-height:0;overflow:hidden;padding-top:min(130px,14svh);padding-bottom:116px}
   .exp,.about{min-height:0;height:100%}
+  #v-about .about{grid-template-columns:auto minmax(0,660px);justify-content:center;gap:clamp(40px,5vw,80px)}
+  #v-about .ph{width:min(380px,calc((100svh - 260px) * .8))}
   #v-about .ph{max-width:min(380px,calc((100svh - 260px) * .8))}
   #v-about .ttl,#v-experience .ttl,#v-contact .ttl{font-size:min(clamp(40px,5.4vw,76px),9svh)}
   #v-contact{display:none}#v-contact.on{display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -353,7 +355,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go,go);setTime
   <nav class="nav" aria-label="Main"></nav>
   <a class="collab" href="#contact"><b>Let’s talk</b><span class="arw"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
 </header>
-<div class="mnav" id="mnav"><nav aria-label="Menu"><button class="x" type="button" id="mx" aria-label="Close menu">×</button><a href="#home">Home</a><a href="#work">Work</a><a href="#services">Services</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div>
+<div class="mnav" id="mnav"><nav aria-label="Menu"><button class="x" type="button" id="mx" aria-label="Close menu">×</button><a href="#home">Home</a><a href="#work">Case Studies</a><a href="#services">Services</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div>
 
 <main>
   <section class="view" id="v-home" data-v="home">
