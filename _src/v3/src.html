@@ -67,18 +67,10 @@ body[data-v="home"] .nav{visibility:hidden}
 .sub{color:var(--grey);font-weight:300;font-size:clamp(17px,1.5vw,20px);max-width:34ch}
 .ttl{font-size:clamp(40px,5.4vw,76px);line-height:1.02}
 
-/* desktop: every main page fits one screen (case pages and phones may scroll) */
+/* desktop: main pages fit one screen (case studies and phones may scroll) */
 @media (min-width:981px){
   #v-home.view{height:100svh;min-height:0;overflow:hidden}
-  #v-work,#v-experience,#v-about,#v-contact{height:100svh;min-height:0;overflow:hidden;padding-top:min(130px,14svh);padding-bottom:116px}
-  #v-work.on{display:flex;flex-direction:column}
-  #v-work .head{flex:none;margin-bottom:min(44px,3.4svh)}
-  #v-work .ttl{font-size:min(clamp(40px,5.4vw,76px),8svh)}
-  #v-work .grid{flex:1;min-height:0;grid-template-rows:1fr 1fr;row-gap:min(22px,2.4svh)}
-  #v-work .tile{display:flex;flex-direction:column;min-height:0}
-  #v-work .tile .im{flex:1;min-height:0;aspect-ratio:auto}
-  #v-work .tile h3{font-size:min(21px,2.4svh);margin:min(14px,1.3svh) 0 2px}
-  #v-work .tile p{font-size:min(15px,1.8svh)}
+  #v-experience,#v-about,#v-contact{height:100svh;min-height:0;overflow:hidden;padding-top:min(130px,14svh);padding-bottom:116px}
   .exp,.about{min-height:0;height:100%}
   #v-about .ph{max-width:min(380px,calc((100svh - 260px) * .8))}
   #v-about .ttl,#v-experience .ttl,#v-contact .ttl{font-size:min(clamp(40px,5.4vw,76px),9svh)}
